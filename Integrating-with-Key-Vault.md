@@ -6,6 +6,8 @@ When creating a Key Vault instance, it's recommended to create it in the same re
 
 When configuring the access policy, select **Azure role-based access control**.
 
+Assign, at a minimum, the *Key Vault Secrets Officer* role to the user who will add the secrets to the Key Vault.
+
 ## Assigning a system assigned managed identity
 
 > Note: You can also use a user assigned managed identity for the SWA, but that is beyond the scope of this guide.
@@ -22,3 +24,33 @@ While still in the system assigned managed identity page of the SWA:
 
 1. Select **Azure role assignments**.
 1. Select **+ Add role assignment**.
+1. From the *Scope* dropdown, select **Key Vault**.
+1. Select the subscription and the Key Vault resource you created above.
+1. From the *Role* dropdown, select **Key Vault Secrets User**.
+1. Select **Save**.
+
+## Creating Key Vault secrets
+
+1. In the Static Web App, navigate to **Configuration**.
+1. The following configuration values would be considered secrets; however, you can choose to add any of the configuration values to the Key Vault.
+
+    * AZURE_CLIENT_SECRET
+    * FILESYSTEMS_API_KEY
+    * CONFIGURATION_API_KEY
+
+    > When deploying multiple instances of Storage-as-a-service that will share configuration values, using Key Vault to centralize them can be very effective.
+
+1. In the Azure Portal, navigate to the Key Vault configured for the SWA.
+1. In the left menu, select **Secrets**.
+1. For each secret value to be added:
+
+    1. Select **+ Generate/Import**.
+    1. Complete the *Create a secret* dialog:
+
+        * Upload options: **Manual**
+        * Name: The name does not need to match the configuration value exactly, but for ease of reference, you should use at least reference the configuration setting's name, e.g., `Saas-Azure-Client-Secret`.
+        * Value: Enter the matching value of the SWA configuration setting.
+        * Content type: You may choose to enter a description of the secret.
+        * Do not set an activation or expiration date.
+
+    1. Select **Create**.
