@@ -54,3 +54,20 @@ While still in the system assigned managed identity page of the SWA:
         * Do not set an activation or expiration date.
 
     1. Select **Create**.
+    1. Select the newly created secret, select the current version, and copy the secret identifier. This secret identifier will need to be used later.
+
+## Referencing the Key Vault secrets from the Static Web App configuration
+
+1. Return to the Static Web App configuration screen.
+1. For each application setting that has a secret in Key Vault:
+
+    1. Edit the value.
+    1. Change the value to this pattern: `@Microsoft.KeyVault(SecretUri=<YOUR-KEY-VAULT-SECRET-URI>)`. Change `<YOUR-KEY-VAULT-SECRET-URI>` to the secret identifier you captured when creating the secret.
+    1. Select **OK**.
+
+1. Select **Save** to persist the application settings.
+1. Test the application to ensure that the values are being retrieved correctly from Key Vault.
+
+## Reference
+
+https://docs.microsoft.com/en-us/azure/static-web-apps/key-vault-secrets
